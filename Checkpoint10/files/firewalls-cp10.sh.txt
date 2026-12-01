@@ -1,0 +1,234 @@
+# Flush All Iptables Chains/Firewall rules
+echo "-------------------------------------------"
+echo "Flush All Iptables Chains/Firewall rules"
+iptables -F
+
+# Delete all Iptables Chains
+echo "-------------------------------------------"
+echo "Delete all Iptables Chains"
+iptables -X
+
+# Allow any INPUT tcp traffic if RELATED or ESTABLISHED
+echo "-------------------------------------------"
+echo "Allow any INPUT tcp traffic if RELATED or ESTABLISHED"
+iptables -A INPUT -p tcp -m state --state RELATED,ESTABLISHED -j ACCEPT
+
+# Allow icmp traffic into the VM
+echo "-------------------------------------------"
+echo "Allow icmp traffic into the VM"
+iptables -A INPUT -p icmp -j ACCEPT
+
+# Allow any traffic from loopback interface into the VM
+echo "-------------------------------------------"
+echo "Allow any traffic from loopback interface into the VM"
+iptables -A INPUT -i lo -j ACCEPT
+
+# Allow all SSH traffic on port 22 from Source IP subnet student_vnet
+echo "-------------------------------------------"
+echo "Allow all SSH traffic on port 22 from Source IP subnet student_vnet"
+iptables -A INPUT -p tcp -s 10.27.81.0/24 -m state --state NEW --dport 22 -j ACCEPT
+
+# Log before DROPPING
+echo "-------------------------------------------"
+echo "Add a rule to LOG instead of DROPPING INPUT packets"
+iptables -A INPUT -p all -m limit --limit 10/s -j LOG  --log-prefix "TO_DROP_INPUT"
+#eject all other traffic 
+echo"--------------------------------"
+iptables -A INPUT  -j DROP
+
+
+#specific traffic on Router FORWARD chain
+echo "-------------------------------------------"
+echo "Add a rule to LOG instead of DROPPING FORWARD packets"
+iptables -I FORWARD -p all  -j LOG --log-prefix "TO_LOG-captures-masquerading"
+
+echo "-------------------------------------------"
+echo "DNS"
+echo "allow any tcp and udp traffic pass through Linux router for DNS protocol"
+iptables -A FORWARD -p tcp -d 172.17.81.36 --dport 53 -j ACCEPT
+iptables -A FORWARD -p tcp -s 172.17.81.36 --sport 53 -j ACCEPT
+iptables -A FORWARD -p udp -d 172.17.81.36 --dport 53 -j ACCEPT
+iptables -A FORWARD -p udp -s 172.17.81.36 --sport 53 -j ACCEPT
+
+echo "-------------------------------------------"
+echo "MySQL"
+echo "allow any tcp traffic pass through Source WC-81 subnet to Destination LS-81 for destination MySQL protocol"
+iptables -A FORWARD -p tcp -s 10.27.81.0/24 -d 172.17.81.37 --dport 3306 -j ACCEPT
+echo "allow any tcp traffic pass through Source WS-81 to destination WC-81 subnet for source MySQL protocol"
+iptables -A FORWARD -p tcp -d 10.27.81.0/24 -s 172.17.81.37 --sport 3306 -j ACCEPT
+
+echo "-------------------------------------------"
+echo "Apache"
+echo "allow any tcp traffic pass through Source WC-81 subnet to Destination WS-81 for destination Apache protocol"
+iptables -A FORWARD -p tcp -s 10.27.81.0/24 -d 172.17.81.37 --dport 80 -j ACCEPT
+echo "allow any tcp traffic pass through Source WS-81 to destination WC-81 subnet for source Apache protocol"
+iptables -A FORWARD -p tcp -d 10.27.81.0/24 -s 172.17.81.37 --sport 80 -j ACCEPT
+
+echo "-------------------------------------------"
+echo "IIS"
+echo "allow any tcp traffic pass through Source WC-81 subnet to Destination LR-81 for destination HTTP protocol to access IIS"
+iptables -A FORWARD -p tcp -s 10.27.81.0/24 -d 172.17.81.36 --dport 80 -j ACCEPT
+echo "allow any tcp traffic pass through Source LS-81 to destination WC-81 subnet for source HTTP protocol to access IIS"
+iptables -A FORWARD -p tcp -d 10.27.81.0/24 -s 172.17.81.36 --sport 80 -j ACCEPT
+
+update to drop and log 
+
+echo "-------------------------------------------"
+echo "FTP Administration Port"
+echo "allow any tcp traffic pass through Source WC-81 subnet to Destination LR-81 for destination FTP protocol"
+# Log and drop FTP traffic to WS-81 on the control port
+iptables -A FORWARD -p tcp -d 172.17.81.36 --dport 21 -j LOG --log-prefix "TO_DROP_FTP"
+#iptables -A FORWARD -p tcp -d 172.17.81.36 --dport 21 -j DROP
+
+#echo "-------------------------------------------"
+#echo "FTP Administration Port"
+#echo "allow any tcp traffic pass through Source WC-81 subnet to Destination LR-81 for destination FTP protocol"
+iptables -A FORWARD -p tcp -s 10.27.81.0/24 -d 172.17.81.36 --dport 21 -j ACCEPT
+#echo "allow any tcp traffic pass through Source LR-81 to destination WC-81 subnet for source FTP protocol"
+iptables -A FORWARD -p tcp -d 10.27.81.0/24 -s 172.17.81.36 --sport 21 -j ACCEPT
+
+
+#iptables -I FORWARD -p tcp  --dport 21 -j ACCEPT
+#iptables -I FORWARD -p tcp  --sport 21 -j ACCEPT
+
+
+echo "-------------------------------------------"
+echo "FTP DATA Port"
+echo "allow any tcp traffic pass through Source WC-81 subnet to Destination LR-81 for destination FTP protocol"
+iptables -A FORWARD -p tcp -s 10.27.81.0/24 -d 172.17.81.36 --dport 50000:51000 -j ACCEPT
+echo "allow any tcp traffic pass through Source LS -81 to destination WC-81 subnet for source FTP protocol"
+iptables -A FORWARD -p tcp -d 10.27.81.0/24 -s 172.17.81.36 --sport 50000:51000 -j ACCEPT
+
+
+
+#Allow forwarding SSH traffic on port 22 from Windows Client to Server SN1
+#echo "-------------------------------------------"
+#echo "SSH"
+#echo "Allow forwarding all SSH traffic on port 22 from any source to any destination"
+#iptables -A FORWARD -p tcp -s 10.27.81.0/24 -d 172.17.81.32/27 --dport 22 -j ACCEPT
+## Log and drop SSH session traffic from LS-81
+#iptables -A FORWARD -p tcp -s 172.17.81.32/27 --sport 22 -j LOG --log-prefix "TO_DROP_SSH"
+#iptables -A FORWARD -p tcp -s 172.17.81.37 --sport 22 -j ACCEPT
+
+ Allow forwarding SSH traffic on port 22 from Windows Client to Server SN1
+echo "-------------------------------------------"
+echo "SSH"
+echo "Allow forwarding all SSH traffic on port 22 from any source to any destination"
+iptables -A FORWARD -p tcp -s 10.27.81.0/24 -d 172.17.81.32/27 --dport 22 -j ACCEPT
+iptables -A FORWARD -p tcp -s 172.17.81.32/27 -d 10.27.81.0/24 --sport 22 -j ACCEPT
+
+
+# Allow forwarding RDP traffic on port 3389 from from Windows Client to Server SN1
+echo "-------------------------------------------"
+echo "RDP"
+echo "Allow forwarding all RDP traffic on port 3389 from any source to any destination"
+iptables -A FORWARD -p tcp -s 10.27.81.0/24 -d 172.17.81.32/27 --dport 3389 -j ACCEPT
+iptables -A FORWARD -p tcp -s 172.17.81.32/27 -d 10.27.81.0/24 --sport 3389 -j ACCEPT
+
+
+#iptabless -A INPUT -p tcp --dport 80 -j ACCEPT
+#iptables -A OUTPUT -p tcp --dport 80 -j ACCEPT
+
+echo "-------------------------------------------"
+echo "flush NAT tables"
+# to flush NAT tables
+iptables -t nat -F
+
+ 
+
+# rule for NAT outbound traffice
+iptables -t nat -A POSTROTUING -o eth0 -j LOG --log-prefix "log-captures-masquerading"
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+
+ 
+
+# to allow other students to access APACHE server
+iptables -t nat -A PREROUTING -p tcp --dport 1881 -j DNAT --to-destination 172.17.81.37:80
+
+ 
+
+# to allow other students to access MySQL server
+iptables -t nat -A PREROUTING -p tcp --dport 1681 -j DNAT --to-destination 172.17.81.37:3306
+
+ 
+
+# to allow other students to access Linux server - SSH
+iptables -t nat -A PREROUTING -p tcp --dport 1281 -j DNAT --to-destination 172.17.81.37:22
+
+ 
+
+# to allow other students to access IIS server
+iptables -t nat -A PREROUTING -p tcp --dport 1981 -j DNAT --to-destination 172.17.81.36:80
+
+ 
+
+# to allow other students to access Windows server - RDP
+iptables -t nat -A PREROUTING -p tcp --dport 1381 -j DNAT --to-destination 172.17.81.36:3389
+
+ #Forward firewall rules 
+
+# allow custom port for partner Apache Server
+iptables -A FORWARD -p tcp -s 10.27.81.0/24 -d 192.168.49.36 --dport 1849 -j ACCEPT
+iptables -A FORWARD -p tcp -s 192.168.49.36 -d 10.27.81.0/24 --sport 1849 -j ACCEPT
+
+ 
+
+# allow custom port for partner MySQL Server
+iptables -A FORWARD -p tcp -s 10.27.81.0/24 -d 192.168.49.36 --dport 1649 -j ACCEPT
+iptables -A FORWARD -p tcp -s 192.168.49.36 -d 10.27.81.0/24 --sport 1649 -j ACCEPT
+
+ 
+
+# allow custom port for partner IIS Server
+iptables -A FORWARD -p tcp -s 10.27.81.0/24 -d 192.168.49.36 --dport 1949 -j ACCEPT
+iptables -A FORWARD -p tcp -s 192.168.49.36 -d 10.27.81.0/24 --sport 1949 -j ACCEPT
+
+ 
+
+# allow custom port for partner Windows Server RDP
+iptables -A FORWARD -p tcp -s 10.27.81.0/24 -d 192.168.49.36 --dport 1349 -j ACCEPT
+iptables -A FORWARD -p tcp -s 192.168.49.36 -d 10.27.81.0/24 --sport 1349 -j ACCEPT
+
+ 
+
+# allow custom port88?? for partner Linux Server SSH
+iptables -A FORWARD -p tcp -s 10.27.81.0/24 -d 192.168.49.36 --dport 1249 -j ACCEPT
+iptables -A FORWARD -p tcp -s 192.168.49.36 -d 10.27.81.0/24 --sport 1249 -j ACCEPT
+
+ 
+
+# allow partner traffic after NAT mapping
+#HTTP
+iptables -A FORWARD -p tcp -s 192.168.49.36 --dport 80 -j ACCEPT
+iptables -A FORWARD -p tcp -d 192.168.49.36 --sport 80 -j ACCEPT
+# SSH
+iptables -A FORWARD -p tcp -s 192.168.49.36 --dport 22 -j ACCEPT
+iptables -A FORWARD -p tcp -d 192.168.49.36 --sport 22 -j ACCEPT
+# RDP
+iptables -A FORWARD -p tcp -s 192.168.49.36 --dport 3389 -j ACCEPT
+iptables -A FORWARD -p tcp -d 192.168.49.36 --sport 3389 -j ACCEPT
+#MySQL
+iptables -A FORWARD -p tcp -s 192.168.49.36 --dport 3306 -j ACCEPT
+iptables -A FORWARD -p tcp -d 192.168.49.36 --sport 3306 -j ACCEPT
+
+#iptables -I FORWARD -p tcp --match multiport  --dport 49152:65534 -j ACCEPT
+#iptables -I FORWARD -p tcp --match multiport  --sport 49152:65534 -j ACCEPT
+
+iptables -A FORWARD -p icmp   -j ACCEPT 
+
+# Log before DROPPING
+echo "-------------------------------------------"
+echo "Add a rule to LOG instead of DROPPING FORWARD packets"
+iptables -A FORWARD -p all -m limit --limit 10/s -j LOG --log-prefix "TO_DROP_FORWARD"
+echo "-------------------------------------------"
+#Reject all other FORWARD traffic from this machine
+iptables -A FORWARD -j DROP
+#alloww all output traffic from this machine
+echo "-------------------------------------------"
+echo "Allow all output traffic from this machine"
+iptables -A OUTPUT -j ACCEPT
+
+# List current iptables status
+echo "-------------------------------------------"
+echo "list current iptables status"
+iptables -nvL --line-number
