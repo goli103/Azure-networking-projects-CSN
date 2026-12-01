@@ -1,10 +1,7 @@
 # Checkpoint1 Submission
  - **COURSE INFORMATION:CSN400**
- - **STUDENT’S NAME: Golnaz Rastegarpanah**
- - **STUDENT'S NUMBER:173480211**
- - **GITHUB USER_ID: 173480211-myseneca**
- - **TEACHER’S NAME: Atoosa Nasiri**
-
+ - **STUDENT’S NAME: Golnaz **
+ - 
 -----
 ### Table of Contents
 
