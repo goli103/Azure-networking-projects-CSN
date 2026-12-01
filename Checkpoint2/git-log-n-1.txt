@@ -1,0 +1,5 @@
+commit 99b6687c230d33e1748be8105e0ad32cf27c2432
+Author: localGolnazRastegarpanah-Seneca <grastegarpanah@myeneca.ca>
+Date:   Fri May 26 08:45:28 2023 -0400
+
+    added the embeded git log -n 5 again due to change to font
