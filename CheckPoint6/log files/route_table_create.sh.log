@@ -1,0 +1,121 @@
+route_table_create.sh
+
+---------------------------------------------------
+---------------------------------------------------
+
+    ____  ___                __    __
+    |     |__   |\ |  |_|   |  |  |  |
+    |___   __|  | \|    |   |__|  |__|
+
+---------------------------------------------------
+---------------------------------------------------
+
+Loading variables:
+network_config.sh
+Loaded variabes without error
+
+---------------------------------------------------
+Route Table: RT-81
+---------------------------------------------------
+
+Check if it already exists ---
+doesn't exist!
+Do you want to create Route Table: RT-81? (yes/no)
+yes
+Creating Route Table ---
+{
+  "disableBgpRoutePropagation": false,
+  "etag": "W/\"3d53e255-1ac1-4a21-bafa-1821f6e177a0\"",
+  "id": "/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Network/routeTables/RT-81",
+  "location": "canadaeast",
+  "name": "RT-81",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "Student-RG-954521",
+  "resourceGuid": "8762363c-b312-4c1d-ab03-fa853aab1f8a",
+  "routes": [],
+  "type": "Microsoft.Network/routeTables"
+}
+Completed!
+Created with id:
+/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Network/routeTables/RT-81
+
+---------------------------------------------------
+Do you want to create Routes? (yes/no)
+yes
+Creating Routes in Route Table:
+
+{
+  "addressPrefix": "172.17.81.32/27",
+  "etag": "W/\"77291181-2779-4508-ac4b-1eefee024473\"",
+  "hasBgpOverride": false,
+  "id": "/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Network/routeTables/RT-81/routes/Route-to-Server",
+  "name": "Route-to-Server",
+  "nextHopIpAddress": "192.168.81.36",
+  "nextHopType": "VirtualAppliance",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "Student-RG-954521",
+  "type": "Microsoft.Network/routeTables/routes"
+}
+{
+  "addressPrefix": "10.27.81.0/24",
+  "etag": "W/\"82e4e2e1-97e3-4cc6-85d9-493c4bade041\"",
+  "hasBgpOverride": false,
+  "id": "/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Network/routeTables/RT-81/routes/Route-to-Desktop",
+  "name": "Route-to-Desktop",
+  "nextHopIpAddress": "192.168.81.36",
+  "nextHopType": "VirtualAppliance",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "Student-RG-954521",
+  "type": "Microsoft.Network/routeTables/routes"
+}
+Netwrok Peerings created!
+Routes Created!
+Route List
+AddressPrefix    HasBgpOverride    Name              NextHopIpAddress    NextHopType       ProvisioningState    ResourceGroup
+---------------  ----------------  ----------------  ------------------  ----------------  -------------------  -----------------
+172.17.81.32/27  False             Route-to-Server   192.168.81.36       VirtualAppliance  Succeeded            Student-RG-954521
+10.27.81.0/24    False             Route-to-Desktop  192.168.81.36       VirtualAppliance  Succeeded            Student-RG-954521
+
+---------------------------------------------------
+Do you want to create Ruote Table Associations? (yes/no)
+yes
+Creating Subnet Associations to Route Table:
+
+{
+  "addressPrefix": "172.17.81.32/27",
+  "delegations": [],
+  "etag": "W/\"0ad722fb-7095-4101-b15a-8a22e2389d66\"",
+  "id": "/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Network/virtualNetworks/Server-81/subnets/SN1",
+  "name": "SN1",
+  "privateEndpointNetworkPolicies": "Disabled",
+  "privateLinkServiceNetworkPolicies": "Enabled",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "Student-RG-954521",
+  "routeTable": {
+    "id": "/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Network/routeTables/RT-81",
+    "resourceGroup": "Student-RG-954521"
+  },
+  "type": "Microsoft.Network/virtualNetworks/subnets"
+}
+{
+  "addressPrefix": "10.27.81.0/24",
+  "delegations": [],
+  "etag": "W/\"02a3216d-6bec-4ae7-a21b-2a290711299d\"",
+  "id": "/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Network/virtualNetworks/Student-954521-vnet/subnets/Virtual-Desktop-Client",
+  "name": "Virtual-Desktop-Client",
+  "privateEndpointNetworkPolicies": "Enabled",
+  "privateLinkServiceNetworkPolicies": "Enabled",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "Student-RG-954521",
+  "routeTable": {
+    "id": "/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Network/routeTables/RT-81",
+    "resourceGroup": "Student-RG-954521"
+  },
+  "type": "Microsoft.Network/virtualNetworks/subnets"
+}
+Associations Created!
+
+---------------------------------------------------
+Route Table and Routes created without error!
+END!
+---------------------------------------------------

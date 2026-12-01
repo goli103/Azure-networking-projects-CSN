@@ -1,0 +1,6 @@
+Name    ResourceGroup      Location    Zones
+------  -----------------  ----------  -------
+LR-81   STUDENT-RG-954521  canadaeast
+LS-81   STUDENT-RG-954521  canadaeast
+WC-81   STUDENT-RG-954521  canadaeast
+WS-81   STUDENT-RG-954521  canadaeast

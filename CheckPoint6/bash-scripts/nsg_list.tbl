@@ -1,0 +1,6 @@
+Location    Name       ProvisioningState    ResourceGroup      ResourceGuid
+----------  ---------  -------------------  -----------------  ------------------------------------
+canadaeast  LR-NSG-81  Succeeded            Student-RG-954521  43e69ac9-f536-49c8-ad64-77ff36d1c87d
+canadaeast  LS-NSG-81  Succeeded            Student-RG-954521  c37b0379-c060-444c-b38e-583f1d16e4b6
+canadaeast  WC-NSG-81  Succeeded            Student-RG-954521  772fe6e1-8957-4720-a85b-c015b8c82841
+canadaeast  WS-NSG-81  Succeeded            Student-RG-954521  181441ed-0078-4252-9b54-dcbe9e0f0e74

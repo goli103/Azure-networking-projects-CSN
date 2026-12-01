@@ -1,0 +1,12 @@
+{
+  "addressPrefix": "172.17.81.32/27",
+  "etag": "W/\"643219c4-5a73-45a3-b6c3-f2d4fb3688d3\"",
+  "hasBgpOverride": false,
+  "id": "/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Network/routeTables/RT-81/routes/Route-to-Server",
+  "name": "Route-to-Server",
+  "nextHopIpAddress": "192.168.81.36",
+  "nextHopType": "VirtualAppliance",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "Student-RG-954521",
+  "type": "Microsoft.Network/routeTables/routes"
+}

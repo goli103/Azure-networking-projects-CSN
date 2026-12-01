@@ -1,0 +1,88 @@
+
+
+---------------------------------------------------
+---------------------------------------------------
+
+    ____  ___                __    __               
+    |     |__   |\ |  |_|   |  |  |  |              
+    |___   __|  | \|    |   |__|  |__|              
+
+---------------------------------------------------
+---------------------------------------------------
+
+Loading variables:
+network_config.sh
+Loaded variabes without error
+---------------------------------------------------
+Configurations:
+RG_NAME: Student-RG-954521
+LOCATION: canadaeast
+ID: 81
+
+---------------------------------------------------
+Networking - Virtual Networks
+
+Student_vnet_name: Student-954521-vnet
+Router_vnet_name: Router-81
+Server_vnet_name: Server-81
+Student_vnet_address: 10.27.81.0/24
+Router_vnet_address: 192.168.81.0/24
+Server_vnet_address: 172.17.81.0/24
+
+---------------------------------------------------
+Networking - Virtual Networks - Subnets
+
+Client_Subnet_list:
+Virtual-Desktop-Client
+
+
+Router_Subnets_list:
+SN1
+192.168.81.32/27
+SN2
+192.168.81.64/27
+SN3
+192.168.81.96/27
+SN4
+192.168.81.128/27
+
+Server_Subnets_list:
+SN1
+172.17.81.32/27
+SN2
+172.17.81.64/27
+SN3
+172.17.81.96/27
+SN4
+172.17.81.128/27
+---------------------------------------------------
+Networking - Virtual Networks - Network Peerings
+
+Peering: RoutertoStudent
+Peering: StudenttoRouter
+Peering: RoutertoServer
+Peering: ServertoRouter
+---------------------------------------------------
+Networking - Route Tables
+
+RT_Name: RT-81
+---------------------------------------------------
+Networking - Route Tables - Routes
+
+Route-to-Server
+Route-to-Desktop
+---------------------------------------------------
+Checking status for Resource Group: Student-RG-954521
+exists!
+Resource groups:
+Name               Location    Status
+-----------------  ----------  ---------
+Bastion_RG         canadaeast  Succeeded
+NetworkWatcherRG   canadaeast  Succeeded
+Student-RG-954521  canadaeast  Succeeded
+
+---------------------------------------------------
+Network Config Test Ended without error!
+END!
+---------------------------------------------------
+

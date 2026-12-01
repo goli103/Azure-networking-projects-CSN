@@ -1,0 +1,12 @@
+{
+  "addressPrefix": "192.168.81.32/27",
+  "delegations": [],
+  "etag": "W/\"df90ea80-0a9a-477e-ba02-fbebcd6d06fc\"",
+  "id": "/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Network/virtualNetworks/Router-81/subnets/SN1",
+  "name": "SN1",
+  "privateEndpointNetworkPolicies": "Disabled",
+  "privateLinkServiceNetworkPolicies": "Enabled",
+  "provisioningState": "Succeeded",
+  "resourceGroup": "Student-RG-954521",
+  "type": "Microsoft.Network/virtualNetworks/subnets"
+}
