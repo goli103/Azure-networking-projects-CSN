@@ -4,7 +4,7 @@
 | **Information**        |                              |
 | :-----------           | :-----------                  |
 |**COURSE INFORMATION** | **_CSN400NAA_**              |
-| **STUDENT’S NAME**  | **_Golnaz |
+| **STUDENT’S NAME**  | **_Golnaz** |
  
 
 
