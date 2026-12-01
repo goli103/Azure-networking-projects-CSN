@@ -1,0 +1,43 @@
+ LS-81.CSN4002234.com 
+
+ first startus of packe counter 
+ Chain INPUT (policy ACCEPT 14677 packets, 329M bytes)
+Chain INPUT (policy ACCEPT 14677 packets, 329M bytes)               destination
+ pkts bytes target     prot opt in     out     source0/0            destination          state RELATED,ESTABLISHED
+ 6550 1446K ACCEPT     tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            state RELATED,ESTABLISHED
+    0     0 ACCEPT     icmp --  *o     *       0.0.0.0/0            0.0.0.0/0
+    0     0 ACCEPT     all  --  lo     *       0.0.0.0/01.32/27     0.0.0.0/0            tcp dpt:22
+    0     0 ACCEPT     tcp  --  *      *       192.168.81.32/27     0.0.0.0/0            tcp dpt:22
+   40     0 ACCEPT     tcp  --  *      *       10.27.81.0/24        0.0.0.0/0            tcp dpt:22 10/sec burst 5 LOG flag42  3956 LOGprefix "all  --  *PUT"  *       0.0.0.0/0            0.0.0.0/0            limit: avg 10/sec burst 5 LOG flags 0 level 4 prefix "TO_DROP_INPUT"  *       0.0.0.0/0            0.0.0.0/0
+   42  3956 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)ource               destination
+ pkts bytes target     prot opt in     out     source0/0            destination
+    0     0 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0
+Chain OUTPUT (policy ACCEPT 13861 packets, 2423K bytes)
+Chain OUTPUT (policy ACCEPT 13861 packets, 2423K bytes)             destination
+ pkts bytes target     prot opt in     out     source0/0            destination
+ 8438 1969K ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0
+
+
+second status of packet counter 
+
+
+Chain INPUT (policy ACCEPT 14677 packets, 329M bytes)
+Chain INPUT (policy ACCEPT 14677 packets, 329M bytes)               destination
+ pkts bytes target     prot opt in     out     source0/0            destination          state RELATED,ESTABLISHED
+ 7270 1579K ACCEPT     tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            state RELATED,ESTABLISHED
+    0     0 ACCEPT     icmp --  *o     *       0.0.0.0/0            0.0.0.0/0
+    0     0 ACCEPT     all  --  lo     *       0.0.0.0/01.32/27     0.0.0.0/0            tcp dpt:22
+    0     0 ACCEPT     tcp  --  *      *       192.168.81.32/27     0.0.0.0/0            tcp dpt:22
+   40     0 ACCEPT     tcp  --  *      *       10.27.81.0/24        0.0.0.0/0            tcp dpt:22 10/sec burst 5 LOG flag44  4104 LOGprefix "all  --  *PUT"  *       0.0.0.0/0            0.0.0.0/0            limit: avg 10/sec burst 5 LOG flags 0 level 4 prefix "TO_DROP_INPUT"  *       0.0.0.0/0            0.0.0.0/0
+   44  4104 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)ource               destination
+ pkts bytes target     prot opt in     out     source0/0            destination
+    0     0 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0
+Chain OUTPUT (policy ACCEPT 13861 packets, 2423K bytes)
+Chain OUTPUT (policy ACCEPT 13861 packets, 2423K bytes)             destination
+ pkts bytes target     prot opt in     out     source0/0            destination
+ 9421 2170K ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0
+

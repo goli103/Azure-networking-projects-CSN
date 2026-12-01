@@ -1,0 +1,66 @@
+
+
+---------------------------------------------------
+---------------------------------------------------
+
+    ____  ___                __    __               
+    |     |__   |\ |  |_|   |  |  |  |              
+    |___   __|  | \|    |   |__|  |__|              
+
+---------------------------------------------------
+---------------------------------------------------
+
+Loading variables:
+network_config.sh
+vm_config.sh
+Loaded variabes without error
+forwarding enable ... 
+{
+  "dnsSettings": {
+    "appliedDnsServers": [],
+    "dnsServers": [],
+    "internalDomainNameSuffix": "g5y0sgh0b0vedjv0dxmc4ohjmg.vx.internal.cloudapp.net"
+  },
+  "enableAcceleratedNetworking": false,
+  "enableIPForwarding": true,
+  "etag": "W/\"d7d1f944-bf2a-462d-b7ca-3fab6f864d4c\"",
+  "hostedWorkloads": [],
+  "id": "/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Network/networkInterfaces/lr-81",
+  "ipConfigurations": [
+    {
+      "etag": "W/\"d7d1f944-bf2a-462d-b7ca-3fab6f864d4c\"",
+      "id": "/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Network/networkInterfaces/lr-81/ipConfigurations/ipconfig1",
+      "name": "ipconfig1",
+      "primary": true,
+      "privateIPAddress": "192.168.81.36",
+      "privateIPAddressVersion": "IPv4",
+      "privateIPAllocationMethod": "Dynamic",
+      "provisioningState": "Succeeded",
+      "resourceGroup": "Student-RG-954521",
+      "subnet": {
+        "id": "/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Network/virtualNetworks/Router-81/subnets/SN1",
+        "resourceGroup": "Student-RG-954521"
+      },
+      "type": "Microsoft.Network/networkInterfaces/ipConfigurations"
+    }
+  ],
+  "location": "canadaeast",
+  "macAddress": "60-45-BD-CD-6B-57",
+  "name": "lr-81",
+  "networkSecurityGroup": {
+    "id": "/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Network/networkSecurityGroups/LR-NSG-81",
+    "resourceGroup": "Student-RG-954521"
+  },
+  "nicType": "Standard",
+  "primary": true,
+  "provisioningState": "Succeeded",
+  "resourceGroup": "Student-RG-954521",
+  "resourceGuid": "237ae41c-39e9-4870-9cfd-0a92dc5a567d",
+  "tapConfigurations": [],
+  "type": "Microsoft.Network/networkInterfaces",
+  "virtualMachine": {
+    "id": "/subscriptions/bd627181-5ddb-4bb6-b03f-5297c3be4e1e/resourceGroups/Student-RG-954521/providers/Microsoft.Compute/virtualMachines/LR-81",
+    "resourceGroup": "Student-RG-954521"
+  },
+  "vnetEncryptionSupported": false
+}

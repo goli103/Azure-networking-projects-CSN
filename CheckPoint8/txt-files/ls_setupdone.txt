@@ -1,0 +1,39 @@
+sudo iptables  -nvL --line-numbers
+
+Chain INPUT (policy ACCEPT 14677 packets, 329M bytes)
+num   pkts bytes target     prot opt in     out     source               destination
+1      908  180K ACCEPT     tcp  --  *      *       0.0.0.0/0            0.0.0.0/0            state RELATED,ESTABLISHED
+2        0     0 ACCEPT     icmp --  *      *       0.0.0.0/0            0.0.0.0/0
+3        0     0 ACCEPT     all  --  lo     *       0.0.0.0/0            0.0.0.0/0
+4        0     0 ACCEPT     tcp  --  *      *       192.168.81.32/27     0.0.0.0/0            tcp dpt:22
+5        0     0 ACCEPT     tcp  --  *      *       10.27.81.0/24        0.0.0.0/0            tcp dpt:22
+6        5   380 LOG        all  --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 10/sec burst 5 LOG flags 0 level 4 prefix "TO_DROP_INPUT"
+7        5   380 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0
+
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination
+1        0     0 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0
+
+Chain OUTPUT (policy ACCEPT 13861 packets, 2423K bytes)
+num   pkts bytes target     prot opt in     out     source               destination
+1     1070  239K ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0
+
+
+
+
+-------------------------------------------------
+systemctl status firewalld
+● firewalld.service - firewalld - dynamic firewall daemon
+   Loaded: loaded (/usr/lib/systemd/system/firewalld.service; disabled; vendor preset: enabled)
+   Active: inactive (dead)
+     Docs: man:firewalld(1)
+
+Jul 13 21:54:39 localhost.localdomain systemd[1]: Starting firewalld - dynamic firewall daemon...
+Jul 13 21:54:40 localhost.localdomain systemd[1]: Started firewalld - dynamic firewall daemon.
+Jul 13 21:54:40 localhost.localdomain firewalld[867]: WARNING: AllowZoneDrifting is enabled. This is considered an inse>
+Jul 14 00:41:30 LS-81 systemd[1]: Stopping firewalld - dynamic firewall daemon...
+Jul 14 00:41:31 LS-81 systemd[1]: firewalld.service: Succeeded.
+Jul 14 00:41:31 LS-81 systemd[1]: Stopped firewalld - dynamic firewall daemon.
+---------------------------------------------------
+yum remove -y firewalld
+Dependencies resolved.

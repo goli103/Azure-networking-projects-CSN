@@ -1,0 +1,37 @@
+[goliuser@LS-81 ~]$ sudo ./ls_setup
+---------------------------------------------------
+firewall-cmd --state
+running
+---------------------------------------------------
+Do you wan to continue with firewall service removal? (yes/no)
+---------------------------------------------------
+yes
+---------------------------------------------------
+systemctl stop firewalld
+---------------------------------------------------
+systemctl disable firewalld
+Removed /etc/systemd/system/multi-user.target.wants/firewalld.service.
+Removed /etc/systemd/system/dbus-org.fedoraproject.FirewallD1.service.
+
+
+
+---------------------------------------------------
+press q to proceed to next command
+---------------------------------------------------
+
+
+
+---------------------------------------------------
+systemctl status firewalld
+● firewalld.service - firewalld - dynamic firewall daemon
+   Loaded: loaded (/usr/lib/systemd/system/firewalld.service; disabled; vendor preset: enabled)
+   Active: inactive (dead)
+     Docs: man:firewalld(1)
+
+Jul 13 21:54:39 localhost.localdomain systemd[1]: Starting firewalld - dynamic firewall daemon...
+Jul 13 21:54:40 localhost.localdomain systemd[1]: Started firewalld - dynamic firewall daemon.
+Jul 13 21:54:40 localhost.localdomain firewalld[867]: WARNING: AllowZoneDrifting is enabled. This is considered an inse>
+Jul 14 00:41:30 LS-81 systemd[1]: Stopping firewalld - dynamic firewall daemon...
+Jul 14 00:41:31 LS-81 systemd[1]: firewalld.service: Succeeded.
+Jul 14 00:41:31 LS-81 systemd[1]: Stopped firewalld - dynamic firewall daemon.
+lines 1-11/11 (END)
